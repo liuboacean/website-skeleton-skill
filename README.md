@@ -30,11 +30,23 @@ edgeone pages deploy -n my-site
 
 ### Features
 
+| Feature | Status | Description |
+|---------|--------|-------------|
+| 🔐 Auth | ✅ | JWT dual-track (RS256 + HS256), bcrypt, KV Session, RT rotation |
+| 🛒 Cart & Payment | ✅ | WeChat/Alipay, Edge idempotency lock, multi-tenant KV cart |
+| 🤖 AI Chat | ✅ | SSE streaming via Cloud Functions, KV history, rate-limited |
+| 📊 Admin Panel | ✅ | RBAC (superadmin/tenant_admin/user), CRUD, stats, audit logs |
+| 🏢 Multi-tenant | ✅ | Phase 4A: {tenant} forced SQL, KV prefix isolation, quotas |
+| 📦 npm Packages | ✅ | Phase 4B: @website-skeleton/{shared,payment,admin} |
+| 🌍 i18n | ✅ | Chinese + English, extensible |
+| 🔍 SEO | ✅ | JSON-LD structured data, meta tags |
+| 📈 Analytics | ✅ | KV-based event tracking, opt-out support |
 
 ### Demo
 
-https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=c822b8b7682d9c01709793bea5559f13&eo_time=1778655201
+[Live Demo →](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=c822b8b7682d9c01709793bea5559f13&eo_time=1778655201)
 
+Deploy your own with a single command: `edgeone pages deploy -n my-site`
 
 ---
 
@@ -126,6 +138,17 @@ edgeone pages deploy -n my-site
 
 ### 已实现功能
 
+| 功能 | 状态 | 说明 |
+|------|------|------|
+| 🔐 Auth | ✅ | JWT 双轨 (RS256 + HS256)、bcrypt、KV Session、RT 轮换 |
+| 🛒 购物车与支付 | ✅ | 微信/支付宝、Edge 幂等锁、多租户 KV 购物车 |
+| 🤖 AI 对话 | ✅ | Cloud Functions SSE 流式、KV 历史、限流 |
+| 📊 管理后台 | ✅ | RBAC (superadmin/tenant_admin/user)、CRUD、统计、审计日志 |
+| 🏢 多租户隔离 | ✅ | Phase 4A: {tenant} 强制 SQL、KV 前缀隔离、配额限制 |
+| 📦 npm 包 | ✅ | Phase 4B: @website-skeleton/{shared,payment,admin} |
+| 🌍 国际化 | ✅ | 中英双语，可扩展 |
+| 🔍 SEO | ✅ | JSON-LD 结构化数据、meta 标签 |
+| 📈 数据分析 | ✅ | KV 事件追踪、opt-out 支持 |
 
 ---
 
@@ -143,6 +166,13 @@ edgeone pages deploy -n my-site
 
 ### Phase 4B：npm 包化 + 增强（4 周）
 
+| 交付项 | 文件 | 状态 |
+|--------|------|------|
+| @website-skeleton/shared | `packages/shared/package.json` + src/index.js | ✅ v3.0.0 |
+| @website-skeleton/payment | `packages/payment/package.json` + src/index.js | ✅ v1.0.0 |
+| @website-skeleton/admin | `packages/admin/package.json` + src/index.js | ✅ v1.0.0 |
+| 构建同步 | `scripts/sync-sharing.js` | ✅ --check/--sync/--ci 三种模式 |
+| Edge auth 内联 | `package.json scripts` | ✅ npm run build 自动同步 |
 
 ### 5 项 P0 前置修复
 
