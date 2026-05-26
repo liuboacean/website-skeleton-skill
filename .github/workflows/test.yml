@@ -69,4 +69,3 @@ jobs:
           TOKEN_A: ${{ secrets.TEST_TOKEN_A || '' }}
           TOKEN_B: ${{ secrets.TEST_TOKEN_B || '' }}
           SUPERADMIN_TOKEN: ${{ secrets.TEST_SUPERADMIN_TOKEN || '' }}
-        continue-on-error: true

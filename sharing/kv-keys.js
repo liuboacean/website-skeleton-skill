@@ -136,9 +136,18 @@ export function productCacheKey(tenant, productId) {
 // ===================== 导出 makeKey（默认） =====================
 export { makeKey as key };
 
-// ===================== KV 热 key 分散（Phase 4B5） =====================
+// ===================== KV 热 key 分散（Phase 4B5 — 待接入触发逻辑） =====================
 
 /**
+ * ⚠️ 预留函数：KV session 热 key 分片
+ *
+ * Phase 4B5 实现。当前未接入任何调用点（dead code），
+ * 因为缺少自动监控 → 切换的触发逻辑。
+ *
+ * **接入条件：** 当 KV get/set 延迟 > 200ms 持续 5 分钟时，
+ * 应将 sessionKey() 调用切换为 getShardSessionKey()。
+ * 需实现 monitoring/metrics 模块检测延迟。
+ *
  * FNV-1a 哈希（快速、低碰撞、确定性）
  * @param {string} str - 输入字符串
  * @returns {number} 32 位无符号整数哈希

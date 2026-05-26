@@ -7,9 +7,9 @@
  * Phase 4A P0-2 实现
  */
 
-import { verifyJWT, extractToken } from '../../../sharing/jwt-helper.js';
-import { getTenant } from '../../../sharing/kv-keys.js';
-import { ok, notFound, internalError } from '../../../sharing/response.js';
+import { verifyJWT, extractToken } from '../../sharing/jwt-helper.js';
+import { getTenant } from '../../sharing/kv-keys.js';
+import { ok, notFound, internalError } from '../../sharing/response.js';
 
 const CACHE_TTL = 300; // 5 min
 

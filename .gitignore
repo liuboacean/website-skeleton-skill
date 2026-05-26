@@ -8,3 +8,7 @@ test-report.json
 cloud-functions/shared/
 edge-functions/sharing/
 packages/shared/src/
+
+# 开发报告与截图
+reports/
+demo-screenshot.png

@@ -8,9 +8,9 @@
  * Phase 4A P0-1 实现
  */
 
-import { verifyRefreshToken, signAccessToken, signRefreshToken, extractRefreshToken } from '../../../sharing/jwt-helper.js';
-import { rtMetaKey, getTenant } from '../../../sharing/kv-keys.js';
-import { ok, unauthorized, conflict, internalError } from '../../../sharing/response.js';
+import { verifyRefreshToken, signAccessToken, signRefreshToken, extractRefreshToken } from '../../sharing/jwt-helper.js';
+import { rtMetaKey, getTenant } from '../../sharing/kv-keys.js';
+import { ok, unauthorized, conflict, internalError } from '../../sharing/response.js';
 
 export async function onRequest(context) {
   const { request, env } = context;

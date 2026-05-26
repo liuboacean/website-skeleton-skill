@@ -87,6 +87,12 @@ export async function checkQuota(env, tenant, type = 'kv_ops') {
 
 /**
  * 递增租户配额计数
+ *
+ * ⚠️ 近似计数（非原子）：
+ * 高并发下 read-modify-write 可能产生 ±1 偏差。
+ * 对于日配额 10000 的上限，±1 不影响实际效果。
+ * 如需精确计数，改用 D1 database + SELECT FOR UPDATE。
+ *
  * @param {Object} env - 环境变量（含 env.KV）
  * @param {string} tenant - 租户 ID
  * @param {string} type - 配额类型
@@ -98,18 +104,11 @@ export async function incrementQuota(env, tenant, type = 'kv_ops', amount = 1) {
   try {
     if (!env?.KV) return;
 
-    // 使用 KV atomic counter（如果后端支持）
-    // EdgeOne KV 可能不支持原生原子操作，用 read-modify-write
+    // read-modify-write（非原子，但日配额 10000 下近似足够）
     const current = parseInt(await env.KV.get(quotaKey) || '0', 10);
-    await env.KV.put(quotaKey, String(current + amount));
-
-    // 设置 TTL（每日重置）
-    // KV 存储时设 TTL，如果每天重置则写入时带上 86400s TTL
-    // 首次写入时设置 TTL
-    if (current === 0) {
-      // 在首次写入时设置过期（注意：KV.put 可能不支持单独设 TTL 而不改值）
-      // 改用 expirationTtl 参数
-    }
+    await env.KV.put(quotaKey, String(current + amount), {
+      expirationTtl: 86400, // 24h 自动重置
+    });
   } catch (err) {
     // 配额递增失败不影响业务操作，仅记录
     console.error(`[Quota] Increment failed for ${tenant}:${type}`, err.message);

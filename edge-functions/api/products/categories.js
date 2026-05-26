@@ -7,8 +7,8 @@
  * Phase 4A P0-2 实现
  */
 
-import { getTenant } from '../../../sharing/kv-keys.js';
-import { ok, internalError } from '../../../sharing/response.js';
+import { getTenant } from '../../sharing/kv-keys.js';
+import { ok, internalError } from '../../sharing/response.js';
 
 export async function onRequest(context) {
   const { request, env } = context;

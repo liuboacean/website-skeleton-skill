@@ -7,9 +7,9 @@
  * Phase 4A P0-4 实现
  */
 
-import { verifyJWT } from '../../../sharing/jwt-helper.js';
-import { getTenant } from '../../../sharing/kv-keys.js';
-import { ok, badRequest, unauthorized, internalError } from '../../../sharing/response.js';
+import { verifyJWT } from '../../sharing/jwt-helper.js';
+import { getTenant } from '../../sharing/kv-keys.js';
+import { ok, badRequest, unauthorized, internalError } from '../../sharing/response.js';
 
 async function authenticate(request, env) {
   const auth = request.headers.get('Authorization');

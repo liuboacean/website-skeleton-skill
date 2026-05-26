@@ -8,9 +8,9 @@
  * Phase 4A P0-3 实现
  */
 
-import { verifyJWT } from '../../../sharing/jwt-helper.js';
-import { cartKey, getTenant } from '../../../sharing/kv-keys.js';
-import { ok, badRequest, unauthorized, internalError } from '../../../sharing/response.js';
+import { verifyJWT } from '../../sharing/jwt-helper.js';
+import { cartKey, getTenant } from '../../sharing/kv-keys.js';
+import { ok, badRequest, unauthorized, internalError } from '../../sharing/response.js';
 
 const CART_TTL = 2592000; // 30 天
 
