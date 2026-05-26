@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v3.1.1-blue?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-v3.1.2-blue?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/EdgeOne_Pages-ready-brightgreen?style=flat-square" alt="EdgeOne Pages">
   <img src="https://img.shields.io/badge/license-MIT_No_Attribution-green?style=flat-square" alt="license">
   <img src="https://img.shields.io/badge/status-stable-brightgreen?style=flat-square" alt="status">
@@ -56,7 +56,7 @@ Deploy your own with a single command: `edgeone pages deploy -n my-site`
 
 > 一句话描述需求 → AI 生成完整前后端网站 → 自动部署到 EdgeOne Pages 全球 CDN。
 
-**版本：** v3.1.1 · **Phase 4C（代码补齐 + 工程加固）已全部完成**
+**版本：** v3.1.2 · **Phase 4D（工程补齐完缮）已全部完成**
 
 ---
 
@@ -335,6 +335,7 @@ website-skeleton-skill/
 | v2.2 | 2026-04-26 | Phase 3：RS256 迁移 · SEO · i18n · Analytics · 多租户铺垫 |
 | v3.0 | 2026-05-06 | Phase 4A：多租户隔离 + Phase 4B：npm 包化 + 增强 |
 | **v3.1.1** | **2026-05-26** | **Phase 4C：前端 SPA + API 端点 + 工程加固** |
+| **v3.1.2** | **2026-05-26** | **Phase 4D：SPA 页面补齐 + 脚本 + CI + 文档完缮** |
 
 
 ## 九、License
@@ -343,4 +344,4 @@ MIT No Attribution — 详见 [LICENSE](./LICENSE)。
 
 ---
 
-*文档更新于 2026-05-26 · v3.1 — 前端 SPA + API 端点全部补齐 · 如需提交 Issue 或 Feature Request，请使用 [GitHub Issues](https://github.com/liuboacean/website-skeleton-skill/issues)*
+*文档更新于 2026-05-26 · v3.1.2 — SPA 页面 + 脚本 + CI + 文档全部完缮 · 如需提交 Issue 或 Feature Request，请使用 [GitHub Issues](https://github.com/liuboacean/website-skeleton-skill/issues)*

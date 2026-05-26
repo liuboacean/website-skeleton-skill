@@ -3,6 +3,25 @@
 > 语义化版本（SemVer）：<https://semver.org/>
 > 所有包在 Phase 4 期间 lockstep 发布补丁版本
 
+## 3.1.2 (2026-05-26)
+
+### 🚀 Phase 4D — 工程补齐完缮
+
+#### 新增
+- **SPA 补齐 7 页面**：checkout（结算）、order-detail（订单详情）、ai-chat（AI 对话）、profile（个人中心）、admin/dashboard/orders/products（管理后台 CRUD）
+- **脚本补齐**：`scripts/init-site.js`（交互式初始化向导）、`scripts/sample-data.js`（示例数据生成）、`db/seed.sql`（SQL 种子数据）
+- **CI Node 22**：test.yml + deploy.yml 升级到 Node 22，新增 `.nvmrc`
+- **Dependabot**：`.github/dependabot.yml` 自动依赖更新（npm + Actions）
+
+#### 修复
+- `db/migrations/001_init.sql` 建表脚本创建（6 张核心表 + 索引 + 约束）
+- `deploy.yml` 新增 `on: push: branches: [main]` 自动触发
+- 内联 CSS 555 行抽取为独立 `client/src/styles/main.css` 文件
+
+#### 文档
+- GitHub About（Description + Homepage）设置
+- README 版本号同步更新
+
 ## 3.1.1 (2026-05-26)
 
 ### 🚀 Phase 4C — 代码补齐 & 工程加固
