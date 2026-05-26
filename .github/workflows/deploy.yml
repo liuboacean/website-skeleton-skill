@@ -22,11 +22,14 @@ jobs:
       # 安装 EdgeOne CLI
       - name: Install EdgeOne CLI
         run: npm install -g edgeone@latest
+        if: ${{ secrets.EDGEONE_API_TOKEN != '' }}
 
       # 登录（使用 Secrets 中的凭证）
       - name: Login to EdgeOne
         run: edgeone login --token ${{ secrets.EDGEONE_API_TOKEN }}
+        if: ${{ secrets.EDGEONE_API_TOKEN != '' }}
 
       # 部署
       - name: Deploy
         run: edgeone pages deploy --project ${{ secrets.EDGEONE_PROJECT_NAME || 'website-skeleton-demo' }}
+        if: ${{ secrets.EDGEONE_API_TOKEN != '' }}
