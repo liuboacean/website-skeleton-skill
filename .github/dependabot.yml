@@ -1,0 +1,35 @@
+# Dependabot 自动依赖更新
+# 文档: https://docs.github.com/code-security/dependabot
+
+version: 2
+updates:
+  # npm / Node.js 依赖
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "automerge"
+    # 不自动更新 @website-skeleton 包（monorepo 内部包）
+    ignore:
+      - dependency-name: "@website-skeleton/*"
+    # 对 patch 版本自动合并（安全更新）
+    allow:
+      - dependency-type: "direct"
+
+  # GitHub Actions 工作流依赖
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    labels:
+      - "dependencies"
+      - "github-actions"
