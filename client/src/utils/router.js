@@ -18,6 +18,13 @@ import { renderProducts } from '../pages/products.js';
 import { renderCart } from '../pages/cart.js';
 import { renderOrders } from '../pages/orders.js';
 import { renderNotFound } from '../pages/home.js';
+import { renderCheckout } from '../pages/checkout.js';
+import { renderOrderDetail } from '../pages/order-detail.js';
+import { renderAIChat } from '../pages/ai-chat.js';
+import { renderProfile } from '../pages/profile.js';
+import { renderAdminDashboard } from '../pages/admin/dashboard.js';
+import { renderAdminProducts } from '../pages/admin/products.js';
+import { renderAdminOrders } from '../pages/admin/orders.js';
 
 // ===================== 路由表 =====================
 
@@ -33,6 +40,13 @@ const routes = [
   { pattern: '/products/:id', handler: renderProducts },
   { pattern: '/cart', handler: renderCart },
   { pattern: '/orders', handler: renderOrders },
+  { pattern: '/checkout', handler: renderCheckout },
+  { pattern: '/order/:orderNo', handler: renderOrderDetail },
+  { pattern: '/ai-chat', handler: renderAIChat },
+  { pattern: '/profile', handler: renderProfile },
+  { pattern: '/admin', handler: renderAdminDashboard },
+  { pattern: '/admin/products', handler: renderAdminProducts },
+  { pattern: '/admin/orders', handler: renderAdminOrders },
 ];
 
 // ===================== 路由匹配 =====================
