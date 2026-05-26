@@ -3,6 +3,28 @@
 > 语义化版本（SemVer）：<https://semver.org/>
 > 所有包在 Phase 4 期间 lockstep 发布补丁版本
 
+## 3.1.0 (2026-05-26)
+
+### 🚀 Phase 4C — 代码补齐 & 工程加固
+
+#### 新增
+- **前端 SPA 完整实现**（20 个文件）：index.html（入口）、app.js、router、event-bus、storage、escape-html + 6 页面（home/login/register/products/cart/orders）+ 2 组件（navbar/toast）+ 3 服务（api/auth/cart/ai SSE）
+- **Edge Functions API 14 端点**：auth（login/me/refresh/logout）、products（list/[id]/categories）、cart（add/get/update/remove）、orders（list/[id]）、ai（history）
+- **Cloud Functions API 13 端点**：auth（register）、pay（create-order/query/close）、admin（products/orders/users/stats）、order（create/detail/cancel）、ai（chat-stream SSE）
+
+#### 修复
+- 添加 LICENSE（MIT No Attribution）
+- 修复 English README 空白段（Features / Demo）
+- 修复 quota.js 每日不重置（缺少 expirationTtl 参数）
+- 修复 Edge API 14 个文件导入路径（`../../../sharing/` → `../../sharing/`）
+- 修复 CI 集成测试无服务器环境 fetch 失败（添加 serverReachable 健康检查）
+
+#### 工程
+- GitHub Topics 设置 16 个标签
+- `continue-on-error` 移除，测试失败阻断 CI
+- 计划文件移至 `docs/plans/`
+- `.gitignore` 增强，`reports/` 取消跟踪
+
 ## 3.0.0 (2026-05-06)
 
 ### 🎉 Phase 4A — 多租户隔离
