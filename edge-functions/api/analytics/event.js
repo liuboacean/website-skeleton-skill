@@ -10,56 +10,64 @@
  */
 
 export async function onRequest(context) {
-  const { env, request } = context;
-
-  let body;
   try {
-    body = await request.json();
-  } catch {
-    // sendBeacon 发来的是文本，需重试
+    const { env, request } = context;
+
+    let body;
     try {
-      body = JSON.parse(await request.text());
+      body = await request.json();
     } catch {
-      return new Response('ok', { status: 200 }); // 不影响业务
+      // sendBeacon 发来的是文本，需重试
+      try {
+        body = JSON.parse(await request.text());
+      } catch {
+        return new Response('ok', { status: 200 }); // 不影响业务
+      }
     }
-  }
 
-  const {
-    event,
-    properties = {},
-    userId,
-    sessionId,
-    url,
-    referrer,
-    language,
-    screenWidth,
-    timestamp
-  } = body;
+    const {
+      event,
+      properties = {},
+      userId,
+      sessionId,
+      url,
+      referrer,
+      language,
+      screenWidth,
+      timestamp
+    } = body;
 
-  // 基本校验
-  if (!event || !timestamp) {
+    // 基本校验
+    if (!event || !timestamp) {
+      return new Response('ok', { status: 200 });
+    }
+
+    try {
+      // === 方式 1：写入 KV（本地存储，支持 Basic Analytics）===
+      await writeToKV(env.KV, { event, properties, userId, sessionId, url, timestamp });
+
+      // === 方式 2：转发到外部分析服务（如需要）===
+      // if (env.ANALYTICS_ENDPOINT) {
+      //   await fetch(env.ANALYTICS_ENDPOINT, {
+      //     method: 'POST',
+      //     body: JSON.stringify(body),
+      //     headers: { 'Content-Type': 'application/json' }
+      //   });
+      // }
+
+    } catch (err) {
+      // 埋点失败不阻塞
+      console.warn('[Analytics] Failed to store event:', err.message);
+    }
+
     return new Response('ok', { status: 200 });
-  }
-
-  try {
-    // === 方式 1：写入 KV（本地存储，支持 Basic Analytics）===
-    await writeToKV(env.KV, { event, properties, userId, sessionId, url, timestamp });
-
-    // === 方式 2：转发到外部分析服务（如需要）===
-    // if (env.ANALYTICS_ENDPOINT) {
-    //   await fetch(env.ANALYTICS_ENDPOINT, {
-    //     method: 'POST',
-    //     body: JSON.stringify(body),
-    //     headers: { 'Content-Type': 'application/json' }
-    //   });
-    // }
-
   } catch (err) {
-    // 埋点失败不阻塞
-    console.warn('[Analytics] Failed to store event:', err.message);
+    console.error('[Analytics] Error:', err.message);
+    return new Response(JSON.stringify({ success: false, error: { code: 'INTERNAL_ERROR', message: '服务器内部错误' } }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
-
-  return new Response('ok', { status: 200 });
 }
 
 /**

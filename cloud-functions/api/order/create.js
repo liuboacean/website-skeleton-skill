@@ -65,6 +65,8 @@ export async function onRequest(request, env) {
   try {
     return withTransaction(env, tenant, (ctx) => {
       // Step 1: SELECT FOR UPDATE 锁定商品
+      // 价格为服务端唯一来源，客户端不可篡改。从 DB 读取的 price 用于后续金额计算，
+      // 忽略客户端传入的任何金额字段。
       const product = ctx.queryOne(
         'SELECT id, stock, price, version, name FROM products WHERE tenant_id = {tenant} AND id = ? FOR UPDATE',
         [productId]
