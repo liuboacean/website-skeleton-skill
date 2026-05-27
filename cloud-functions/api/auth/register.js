@@ -69,7 +69,7 @@ export async function onRequest(request, env) {
   try {
     bcrypt = await import('bcryptjs');
   } catch {
-    bcrypt = await import('bcrypt');
+    return internalError('加密模块加载失败');
   }
   const hash = await bcrypt.hash(password, 12);
 

@@ -17,5 +17,8 @@
     "publish:admin": "cd packages/admin && npm publish",
     "publish:all": "npm run publish:shared && npm run publish:payment && npm run publish:admin"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  }
 }
