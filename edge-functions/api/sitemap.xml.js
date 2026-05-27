@@ -9,7 +9,24 @@
  * EdgeOne Pages 缓存：5 分钟 TTL
  */
 
-import { generateSitemapXml } from '../sharing/seo-helpers.js';
+/**
+ * Generate XML Sitemap from URL entries
+ * @param {Array<{loc:string, changefreq?:string, priority?:string, lastmod?:string}>} urls
+ * @returns {string} XML sitemap string
+ */
+function generateSitemapXml(urls) {
+  const urlElements = urls.map(u => {
+    let xml = `  <url><loc>${u.loc}</loc>`;
+    if (u.lastmod) xml += `\n    <lastmod>${u.lastmod}</lastmod>`;
+    if (u.changefreq) xml += `\n    <changefreq>${u.changefreq}</changefreq>`;
+    if (u.priority) xml += `\n    <priority>${u.priority}</priority>`;
+    xml += '</url>';
+    return xml;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urlElements}</urlset>`;
+}
 
 export async function onRequest(context) {
   const { env } = context;
