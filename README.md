@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v3.2.0-blue?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-v3.1.2-blue?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/EdgeOne_Pages-ready-brightgreen?style=flat-square" alt="EdgeOne Pages">
   <img src="https://img.shields.io/badge/license-MIT_No_Attribution-green?style=flat-square" alt="license">
   <img src="https://img.shields.io/badge/status-stable-brightgreen?style=flat-square" alt="status">
-  <img src="https://img.shields.io/badge/Phase_5_工程完缮-%E2%9C%85-success?style=flat-square" alt="Phase 5">
-  <a href="https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=587119f1f48590b7dded3b65f6001030&eo_time=1779867268"><img src="https://img.shields.io/badge/demo-live-purple?style=flat-square" alt="Demo"></a>
+  <img src="https://img.shields.io/badge/Phase_4_多租户_SaaS-%E2%9C%85-success?style=flat-square" alt="Phase 4">
+  <a href="https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087"><img src="https://img.shields.io/badge/demo-live-purple?style=flat-square" alt="Demo"></a>
 </p>
 
 # Website Skeleton Skill
 
 > **One sentence to build a full-stack website.** Generate auth, payments, AI chat, and admin panel — deploy to EdgeOne Pages.
 
-[English](#english) · [中文](#chinese) · [Demo](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=587119f1f48590b7dded3b65f6001030&eo_time=1779867268)
+[English](#english) · [中文](#chinese) · [Demo](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087)
 
 ---
 
@@ -44,7 +44,7 @@ edgeone pages deploy -n my-site
 
 ### Demo
 
-[Live Demo →](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=587119f1f48590b7dded3b65f6001030&eo_time=1779867268)
+[Live Demo →](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087)
 
 Deploy your own with a single command: `edgeone pages deploy -n my-site`
 
@@ -56,7 +56,7 @@ Deploy your own with a single command: `edgeone pages deploy -n my-site`
 
 > 一句话描述需求 → AI 生成完整前后端网站 → 自动部署到 EdgeOne Pages 全球 CDN。
 
-**版本：** v3.2.0 · **Phase 5（工程完缮）已全部完成**
+**版本：** v3.1.2 · **Phase 4D（工程补齐完缮）已全部完成**
 
 ---
 
@@ -336,7 +336,6 @@ website-skeleton-skill/
 | v3.0 | 2026-05-06 | Phase 4A：多租户隔离 + Phase 4B：npm 包化 + 增强 |
 | **v3.1.1** | **2026-05-26** | **Phase 4C：前端 SPA + API 端点 + 工程加固** |
 | **v3.1.2** | **2026-05-26** | **Phase 4D：SPA 页面补齐 + 脚本 + CI + 文档完缮** |
-| **v3.2.0** | **2026-05-26** | **Phase 5：商品详情页 + 227项测试 + 迁移/init-site/密码哈希** |
 
 
 ## 九、License
@@ -345,4 +344,4 @@ MIT No Attribution — 详见 [LICENSE](./LICENSE)。
 
 ---
 
-*文档更新于 2026-05-26 · v3.2.0 — 工程完缮 + 227项测试 · 如需提交 Issue 或 Feature Request，请使用 [GitHub Issues](https://github.com/liuboacean/website-skeleton-skill/issues)*
+*文档更新于 2026-05-26 · v3.1.2 — SPA 页面 + 脚本 + CI + 文档全部完缮 · 如需提交 Issue 或 Feature Request，请使用 [GitHub Issues](https://github.com/liuboacean/website-skeleton-skill/issues)*
