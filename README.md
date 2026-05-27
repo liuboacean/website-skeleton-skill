@@ -1,15 +1,16 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v3.1.2-blue?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-v3.2.0-blue?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/EdgeOne_Pages-ready-brightgreen?style=flat-square" alt="EdgeOne Pages">
   <img src="https://img.shields.io/badge/license-MIT_No_Attribution-green?style=flat-square" alt="license">
   <img src="https://img.shields.io/badge/status-stable-brightgreen?style=flat-square" alt="status">
-  <img src="https://img.shields.io/badge/Phase_4_多租户_SaaS-%E2%9C%85-success?style=flat-square" alt="Phase 4">
+  <img src="https://img.shields.io/badge/227_tests-%E2%9C%85-success?style=flat-square" alt="227 tests">
+  <img src="https://img.shields.io/badge/Phase_5_工程完缮-%E2%9C%85-success?style=flat-square" alt="Phase 5">
   <a href="https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087"><img src="https://img.shields.io/badge/demo-live-purple?style=flat-square" alt="Demo"></a>
 </p>
 
 # Website Skeleton Skill
 
-> **One sentence to build a full-stack website.** Generate auth, payments, AI chat, and admin panel — deploy to EdgeOne Pages.
+> **One sentence to build a full-stack website.** Generate auth, payments, AI chat, admin panel — deploy to EdgeOne Pages. v3.2.0 · 227 tests passing · HttpOnly Cookie auth
 
 [English](#english) · [中文](#chinese) · [Demo](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087)
 
@@ -41,6 +42,8 @@ edgeone pages deploy -n my-site
 | 🌍 i18n | ✅ | Chinese + English, extensible |
 | 🔍 SEO | ✅ | JSON-LD structured data, meta tags |
 | 📈 Analytics | ✅ | KV-based event tracking, opt-out support |
+| 🧪 Testing | ✅ | 227 vitest tests covering sharing/cloud/edge |
+| 🛡️ Security | ✅ | HttpOnly Cookie auth, bcrypt cost=12, middleware try-catch |
 
 ### Demo
 
@@ -56,7 +59,7 @@ Deploy your own with a single command: `edgeone pages deploy -n my-site`
 
 > 一句话描述需求 → AI 生成完整前后端网站 → 自动部署到 EdgeOne Pages 全球 CDN。
 
-**版本：** v3.1.2 · **Phase 4D（工程补齐完缮）已全部完成**
+**版本：** v3.2.0 · **Phase 5（工程完缮）已全部完成** · 227 项测试全通过
 
 ---
 
@@ -261,7 +264,10 @@ website-skeleton-skill/
 │   └── shared/                # @website-skeleton/shared
 │
 ├── scripts/
-│   └── sync-sharing.js        # ✅ Phase 4 增强：构建同步（哈希校验 + CI 阻断）
+│   ├── sync-sharing.js        # ✅ Phase 4 增强：构建同步（哈希校验 + CI 阻断）
+│   ├── init-site.js            # ✅ Phase 5：交互式初始化引导
+│   ├── migrate.js              # ✅ Phase 5：数据库迁移执行器
+│   └── sample-data.js          # ✅ Phase 5：seed 数据生成器
 │
 ├── references/                 # 按需加载的参考文档
 │   ├── auth-module.md
@@ -336,6 +342,7 @@ website-skeleton-skill/
 | v3.0 | 2026-05-06 | Phase 4A：多租户隔离 + Phase 4B：npm 包化 + 增强 |
 | **v3.1.1** | **2026-05-26** | **Phase 4C：前端 SPA + API 端点 + 工程加固** |
 | **v3.1.2** | **2026-05-26** | **Phase 4D：SPA 页面补齐 + 脚本 + CI + 文档完缮** |
+| **v3.2.0** | **2026-05-27** | **HttpOnly Cookie 鉴权 + 227 测试全绿 + middleware async/await 修复 + 审查闭环** |
 
 
 ## 九、License
@@ -344,4 +351,4 @@ MIT No Attribution — 详见 [LICENSE](./LICENSE)。
 
 ---
 
-*文档更新于 2026-05-26 · v3.1.2 — SPA 页面 + 脚本 + CI + 文档全部完缮 · 如需提交 Issue 或 Feature Request，请使用 [GitHub Issues](https://github.com/liuboacean/website-skeleton-skill/issues)*
+*文档更新于 2026-05-27 · v3.2.0 — HttpOnly Cookie 鉴权 + 227 测试全绿 + 审查闭环 · 如需提交 Issue，请使用 [GitHub Issues](https://github.com/liuboacean/website-skeleton-skill/issues)*
