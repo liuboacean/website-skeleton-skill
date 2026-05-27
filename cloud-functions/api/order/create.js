@@ -15,7 +15,7 @@
 
 import { withTransaction } from '../../utils/db.js';
 import { authenticate } from '../_helpers.js';
-import { ok, badRequest, unauthorized, serverError } from '../../../sharing/response.js';
+import { ok, badRequest, unauthorized, internalError } from '../../../sharing/response.js';
 
 /**
  * 生成订单号：时间戳 + 随机 6 位数字
@@ -104,6 +104,6 @@ export async function onRequest(request, env) {
     });
   } catch (err) {
     console.error('[Order Create] Error:', err);
-    return serverError('创建订单失败');
+    return internalError('创建订单失败');
   }
 }

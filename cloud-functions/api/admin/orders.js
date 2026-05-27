@@ -10,7 +10,7 @@
 
 import { query } from '../../utils/db.js';
 import { requireRole, parsePagination } from '../_helpers.js';
-import { ok, serverError } from '../../../sharing/response.js';
+import { ok, internalError } from '../../../sharing/response.js';
 
 export async function onRequest(request, env) {
   if (request.method !== 'GET') {
@@ -67,6 +67,6 @@ export async function onRequest(request, env) {
     });
   } catch (err) {
     console.error('[Admin Orders] Error:', err);
-    return serverError('查询订单列表失败');
+    return internalError('查询订单列表失败');
   }
 }

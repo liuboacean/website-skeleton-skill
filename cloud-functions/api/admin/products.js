@@ -11,7 +11,7 @@
 
 import { query, execute, queryOne } from '../../utils/db.js';
 import { requireRole, parsePagination } from '../_helpers.js';
-import { ok, created, badRequest, notFound, serverError } from '../../../sharing/response.js';
+import { ok, created, badRequest, notFound, internalError } from '../../../sharing/response.js';
 
 export async function onRequest(request, env) {
   // === 认证 + 角色校验 ===
@@ -39,7 +39,7 @@ export async function onRequest(request, env) {
     }
   } catch (err) {
     console.error('[Admin Products] Error:', err);
-    return serverError('操作失败');
+    return internalError('操作失败');
   }
 }
 

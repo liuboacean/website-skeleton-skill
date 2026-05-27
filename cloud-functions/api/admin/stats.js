@@ -9,7 +9,7 @@
 
 import { query } from '../../utils/db.js';
 import { requireRole } from '../_helpers.js';
-import { ok, serverError } from '../../../sharing/response.js';
+import { ok, internalError } from '../../../sharing/response.js';
 
 export async function onRequest(request, env) {
   if (request.method !== 'GET') {
@@ -90,6 +90,6 @@ export async function onRequest(request, env) {
     });
   } catch (err) {
     console.error('[Admin Stats] Error:', err);
-    return serverError('获取统计数据失败');
+    return internalError('获取统计数据失败');
   }
 }

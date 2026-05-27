@@ -15,7 +15,7 @@
 
 import { withTransaction } from '../../utils/db.js';
 import { authenticate } from '../_helpers.js';
-import { ok, badRequest, unauthorized, notFound, serverError } from '../../../sharing/response.js';
+import { ok, badRequest, unauthorized, notFound, internalError } from '../../../sharing/response.js';
 
 export async function onRequest(request, env) {
   if (request.method !== 'POST') {
@@ -88,6 +88,6 @@ export async function onRequest(request, env) {
     });
   } catch (err) {
     console.error('[Order Cancel] Error:', err);
-    return serverError('取消订单失败');
+    return internalError('取消订单失败');
   }
 }

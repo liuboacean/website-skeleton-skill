@@ -11,7 +11,7 @@
  */
 
 import { execute, queryOne } from '../../utils/db.js';
-import { created, badRequest, conflict, serverError } from '../../../sharing/response.js';
+import { created, badRequest, conflict, internalError } from '../../../sharing/response.js';
 
 /**
  * 简单的邮箱格式验证
@@ -61,7 +61,7 @@ export async function onRequest(request, env) {
     }
   } catch (err) {
     console.error('[Register] Check duplicate error:', err.message);
-    return serverError('服务器错误');
+    return internalError('服务器错误');
   }
 
   // === bcrypt 哈希密码 ===
@@ -108,6 +108,6 @@ export async function onRequest(request, env) {
       return conflict('该邮箱已被注册');
     }
     console.error('[Register] Insert error:', err.message);
-    return serverError('注册失败，请稍后重试');
+    return internalError('注册失败，请稍后重试');
   }
 }

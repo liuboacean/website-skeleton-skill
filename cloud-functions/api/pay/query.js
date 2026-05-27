@@ -11,7 +11,7 @@
 
 import { queryOne } from '../../utils/db.js';
 import { authenticate } from '../_helpers.js';
-import { ok, unauthorized, notFound, serverError } from '../../../sharing/response.js';
+import { ok, unauthorized, notFound, internalError } from '../../../sharing/response.js';
 
 export async function onRequest(request, env) {
   if (request.method !== 'GET') {
@@ -61,6 +61,6 @@ export async function onRequest(request, env) {
     });
   } catch (err) {
     console.error('[Pay Query] Error:', err);
-    return serverError('查询订单失败');
+    return internalError('查询订单失败');
   }
 }
