@@ -4,14 +4,14 @@
   <img src="https://img.shields.io/badge/license-MIT_No_Attribution-green?style=flat-square" alt="license">
   <img src="https://img.shields.io/badge/status-stable-brightgreen?style=flat-square" alt="status">
   <img src="https://img.shields.io/badge/Phase_4_多租户_SaaS-%E2%9C%85-success?style=flat-square" alt="Phase 4">
-  <a href="https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=ea63574e7679d1bda7d23ed1ad56a547&eo_time=1779866578"><img src="https://img.shields.io/badge/demo-live-purple?style=flat-square" alt="Demo"></a>
+  <a href="https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=587119f1f48590b7dded3b65f6001030&eo_time=1779867268"><img src="https://img.shields.io/badge/demo-live-purple?style=flat-square" alt="Demo"></a>
 </p>
 
 # Website Skeleton Skill
 
 > **One sentence to build a full-stack website.** Generate auth, payments, AI chat, and admin panel — deploy to EdgeOne Pages.
 
-[English](#english) · [中文](#chinese) · [Demo](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=ea63574e7679d1bda7d23ed1ad56a547&eo_time=1779866578)
+[English](#english) · [中文](#chinese) · [Demo](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=587119f1f48590b7dded3b65f6001030&eo_time=1779867268)
 
 ---
 
@@ -44,7 +44,7 @@ edgeone pages deploy -n my-site
 
 ### Demo
 
-[Live Demo →](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=ea63574e7679d1bda7d23ed1ad56a547&eo_time=1779866578)
+[Live Demo →](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=587119f1f48590b7dded3b65f6001030&eo_time=1779867268)
 
 Deploy your own with a single command: `edgeone pages deploy -n my-site`
 
