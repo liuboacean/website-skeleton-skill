@@ -6,10 +6,24 @@
  *   node scripts/sample-data.js              # 输出 SQL 到 stdout
  *   node scripts/sample-data.js > db/seed.sql # 重定向到文件
  *   node scripts/sample-data.js --json        # 输出 JSON 格式
+ *   node scripts/sample-data.js --hash-passwords  # 生成 bcrypt 哈希密码
  *
  * SQL 使用 INSERT IGNORE 包装，可重复执行。
- * 密码字段使用注释标注，需要用户自行哈希。
+ * --hash-passwords 标志会自动使用 bcryptjs 生成密码哈希。
  */
+
+import bcrypt from 'bcryptjs';
+
+// ──────────────────────────────────────────────
+// 常量
+// ──────────────────────────────────────────────
+
+const BCRYPT_ROUNDS = 10;
+
+const USERS = [
+  { id: 1, email: 'admin@example.com', password: 'admin123', name: '管理员', role: 'admin' },
+  { id: 2, email: 'user@example.com', password: 'user123', name: '测试用户', role: 'user' },
+];
 
 // ──────────────────────────────────────────────
 // 数据结构
@@ -64,7 +78,7 @@ const productsByCategory = {
 // SQL 生成
 // ──────────────────────────────────────────────
 
-function generateSQL() {
+function generateSQL(passwordHashes) {
   const lines = [
     '-- ============================================================',
     '-- 示例种子数据 — 可重复执行 (使用 INSERT IGNORE)',
@@ -105,19 +119,28 @@ function generateSQL() {
   lines.push('');
   lines.push('-- ---------------------------');
   lines.push('-- 3. 示例用户');
-  lines.push('-- 注意: password_hash 需要使用 bcrypt 等工具实际生成');
-  lines.push("-- 生成方式: node -e \"require('bcryptjs').hash('admin123',10).then(console.log)\"");
   lines.push('-- ---------------------------');
   lines.push('');
-  lines.push(`INSERT IGNORE INTO users (id, email, password_hash, name, role) VALUES (1, 'admin@example.com', '\$2a\$10\$placeholder_admin_hash_change_me', '管理员', 'admin');`);
-  lines.push(`INSERT IGNORE INTO users (id, email, password_hash, name, role) VALUES (2, 'user@example.com', '\$2a\$10\$placeholder_user_hash_change_me', '测试用户', 'user');`);
+
+  for (const u of USERS) {
+    const ph = passwordHashes ? passwordHashes[u.id] : '$2a$10$placeholder_' + u.email.replace(/[^a-z]/g, '') + '_hash_change_me';
+    lines.push(
+      "INSERT IGNORE INTO users (id, email, password_hash, name, role) VALUES (" + u.id + ", '" + u.email + "', '" + ph + "', '" + u.name + "', '" + u.role + "');"
+    );
+  }
+
+  lines.push('');
+  lines.push('-- 密码说明：');
+  for (const u of USERS) {
+    lines.push('--   ' + u.name + ': email=' + u.email + ', password=' + u.password);
+  }
 
   lines.push('');
   lines.push('-- ---------------------------');
   lines.push('-- 4. 测试订单');
   lines.push('-- ---------------------------');
   lines.push('');
-  lines.push(`INSERT IGNORE INTO orders (id, order_no, user_id, product_id, qty, amount, total, status) VALUES (1, 'ORD-TEST-20240101-0001', 2, 1, 1, 8999.00, 8999.00, 'completed');`);
+  lines.push("INSERT IGNORE INTO orders (id, order_no, user_id, product_id, qty, amount, total, status) VALUES (1, 'ORD-TEST-20240101-0001', 2, 1, 1, 8999.00, 8999.00, 'completed');");
 
   lines.push('');
   lines.push('-- ---------------------------');
@@ -133,11 +156,14 @@ function generateSQL() {
 // JSON 生成
 // ──────────────────────────────────────────────
 
-function generateJSON() {
-  const users = [
-    { id: 1, email: 'admin@example.com', password_hash: '<bcrypt-hash-here>', name: '管理员', role: 'admin' },
-    { id: 2, email: 'user@example.com', password_hash: '<bcrypt-hash-here>', name: '测试用户', role: 'user' },
-  ];
+function generateJSON(passwordHashes) {
+  const users = USERS.map((u) => ({
+    id: u.id,
+    email: u.email,
+    password_hash: passwordHashes ? passwordHashes[u.id] : '<bcrypt-hash-here>',
+    name: u.name,
+    role: u.role,
+  }));
 
   const productList = [];
   let pid = 1;
@@ -179,14 +205,27 @@ function generateJSON() {
 // 入口
 // ──────────────────────────────────────────────
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   const jsonMode = args.includes('--json');
+  const hashPasswords = args.includes('--hash-passwords');
+
+  let passwordHashes = null;
+
+  if (hashPasswords) {
+    console.error('正在生成 bcrypt 密码哈希 (cost=' + BCRYPT_ROUNDS + ')...');
+    passwordHashes = {};
+    for (const u of USERS) {
+      passwordHashes[u.id] = bcrypt.hashSync(u.password, BCRYPT_ROUNDS);
+      console.error('  ' + u.email + ' -> ' + passwordHashes[u.id].substring(0, 30) + '...');
+    }
+    console.error('');
+  }
 
   if (jsonMode) {
-    console.log(generateJSON());
+    console.log(generateJSON(passwordHashes));
   } else {
-    console.log(generateSQL());
+    console.log(generateSQL(passwordHashes));
   }
 }
 

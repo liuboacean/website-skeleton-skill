@@ -5,6 +5,7 @@
 -- 说明：
 --   - 所有 INSERT 使用 IGNORE，防止重复执行报错
 --   - 密码字段使用注释标注，需用户自行生成哈希值
+--   - 可使用 `node scripts/sample-data.js --hash-passwords > db/seed.sql` 自动生成
 --   - 图片使用 picsum.photos 占位 URL
 -- ============================================================
 
