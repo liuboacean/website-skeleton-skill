@@ -11,7 +11,8 @@
   ],
   "scripts": {
     "build": "node scripts/sync-sharing.js",
-    "test": "node tests/integration/phase4a.test.js",
+    "test": "vitest run",
+    "test:integration": "node tests/integration/phase4a.test.js",
     "publish:shared": "cd packages/shared && npm publish",
     "publish:payment": "cd packages/payment && npm publish",
     "publish:admin": "cd packages/admin && npm publish",
@@ -20,5 +21,8 @@
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.7"
   }
 }

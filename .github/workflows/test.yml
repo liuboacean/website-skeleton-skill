@@ -39,6 +39,10 @@ jobs:
             node --check "$f" || exit 1
           done
 
+      # 单元测试（vitest）
+      - name: Unit tests
+        run: npx vitest run
+
       # 构建校验：确保 sync + build 可执行
       - name: Build check
         run: npm run build
