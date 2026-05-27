@@ -22,6 +22,7 @@ import { renderCheckout } from '../pages/checkout.js';
 import { renderOrderDetail } from '../pages/order-detail.js';
 import { renderAIChat } from '../pages/ai-chat.js';
 import { renderProfile } from '../pages/profile.js';
+import { renderProductDetail } from '../pages/product-detail.js';
 import { renderAdminDashboard } from '../pages/admin/dashboard.js';
 import { renderAdminProducts } from '../pages/admin/products.js';
 import { renderAdminOrders } from '../pages/admin/orders.js';
@@ -37,7 +38,7 @@ const routes = [
   { pattern: '/login', handler: renderLogin },
   { pattern: '/register', handler: renderRegister },
   { pattern: '/products', handler: renderProducts },
-  { pattern: '/products/:id', handler: renderProducts },
+  { pattern: '/products/:id', handler: renderProductDetail },
   { pattern: '/cart', handler: renderCart },
   { pattern: '/orders', handler: renderOrders },
   { pattern: '/checkout', handler: renderCheckout },
