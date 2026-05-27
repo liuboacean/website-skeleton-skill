@@ -10,50 +10,13 @@
 
 # Website Skeleton Skill
 
-> **One sentence to build a full-stack website.** Generate auth, payments, AI chat, admin panel — deploy to EdgeOne Pages. v3.2.0 · 227 tests passing · HttpOnly Cookie auth
+> 一句话描述需求 → AI 生成完整前后端网站 → 自动部署到 EdgeOne Pages 全球 CDN。
 
-[English](#english) · [中文](#chinese) · [Demo](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087)
-
----
-
-## English
-
-**website-skeleton-skill** is an EdgeOne Pages skill that scaffolds full-stack websites from a single prompt. It combines 5 reusable modules (Auth, Cart, Payment, AI Chat, Admin) across 3 scene templates (E-commerce, AI Assistant, SaaS Admin).
-
-### Quick Start
-
-```bash
-npm install -g edgeone
-edgeone login --site china
-edgeone pages deploy -n my-site
-```
-
-
-### Features
-
-| Feature | Status | Description |
-|---------|--------|-------------|
-| 🔐 Auth | ✅ | JWT dual-track (RS256 + HS256), bcrypt, KV Session, RT rotation |
-| 🛒 Cart & Payment | ✅ | WeChat/Alipay, Edge idempotency lock, multi-tenant KV cart |
-| 🤖 AI Chat | ✅ | SSE streaming via Cloud Functions, KV history, rate-limited |
-| 📊 Admin Panel | ✅ | RBAC (superadmin/tenant_admin/user), CRUD, stats, audit logs |
-| 🏢 Multi-tenant | ✅ | Phase 4A: {tenant} forced SQL, KV prefix isolation, quotas |
-| 📦 npm Packages | ✅ | Phase 4B: @website-skeleton/{shared,payment,admin} |
-| 🌍 i18n | ✅ | Chinese + English, extensible |
-| 🔍 SEO | ✅ | JSON-LD structured data, meta tags |
-| 📈 Analytics | ✅ | KV-based event tracking, opt-out support |
-| 🧪 Testing | ✅ | 227 vitest tests covering sharing/cloud/edge |
-| 🛡️ Security | ✅ | HttpOnly Cookie auth, bcrypt cost=12, middleware try-catch |
-
-### Demo
-
-[Live Demo →](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087)
-
-Deploy your own with a single command: `edgeone pages deploy -n my-site`
+[中文](#中文) · [English](#english) · [Demo](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087)
 
 ---
 
-## Chinese
+## 中文
 
 # website-skeleton-skill
 
@@ -152,6 +115,8 @@ edgeone pages deploy -n my-site
 | 🌍 国际化 | ✅ | 中英双语，可扩展 |
 | 🔍 SEO | ✅ | JSON-LD 结构化数据、meta 标签 |
 | 📈 数据分析 | ✅ | KV 事件追踪、opt-out 支持 |
+| 🧪 测试 | ✅ | 227 vitest 测试覆盖 sharing/cloud/edge |
+| 🛡️ 安全 | ✅ | HttpOnly Cookie 鉴权、bcrypt cost=12、middleware try-catch |
 
 ---
 
@@ -348,6 +313,41 @@ website-skeleton-skill/
 ## 九、License
 
 MIT No Attribution — 详见 [LICENSE](./LICENSE)。
+
+---
+## English
+
+**website-skeleton-skill** is an EdgeOne Pages skill that scaffolds full-stack websites from a single prompt. It combines 5 reusable modules (Auth, Cart, Payment, AI Chat, Admin) across 3 scene templates (E-commerce, AI Assistant, SaaS Admin).
+
+### Quick Start
+
+```bash
+npm install -g edgeone
+edgeone login --site china
+edgeone pages deploy -n my-site
+```
+
+### Features
+
+| Feature | Status | Description |
+|---------|--------|-------------|
+| 🔐 Auth | ✅ | JWT dual-track (RS256 + HS256), HttpOnly Cookie, bcrypt, KV Session, RT rotation |
+| 🛒 Cart & Payment | ✅ | WeChat/Alipay, Edge idempotency lock, multi-tenant KV cart |
+| 🤖 AI Chat | ✅ | SSE streaming via Cloud Functions, KV history, rate-limited |
+| 📊 Admin Panel | ✅ | RBAC (superadmin/tenant_admin/user), CRUD, stats, audit logs |
+| 🏢 Multi-tenant | ✅ | Phase 4A: {tenant} forced SQL, KV prefix isolation, quotas |
+| 📦 npm Packages | ✅ | Phase 4B: @website-skeleton/{shared,payment,admin} |
+| 🌍 i18n | ✅ | Chinese + English, extensible |
+| 🔍 SEO | ✅ | JSON-LD structured data, meta tags |
+| 📈 Analytics | ✅ | KV-based event tracking, opt-out support |
+| 🧪 Testing | ✅ | 227 vitest tests covering sharing/cloud/edge |
+| 🛡️ Security | ✅ | HttpOnly Cookie auth, bcrypt cost=12, middleware try-catch |
+
+### Demo
+
+[Live Demo →](https://website-skeleton-demo-8mv8fitk.edgeone.cool?eo_token=dab020f07881f106f3e5f24abd008976&eo_time=1779870087)
+
+Deploy your own with a single command: `edgeone pages deploy -n my-site`
 
 ---
 
