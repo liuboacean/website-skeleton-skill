@@ -3,6 +3,22 @@
 > 语义化版本（SemVer）：<https://semver.org/>
 > 所有包在 Phase 4 期间 lockstep 发布补丁版本
 
+## 3.2.0 (2026-05-26)
+
+### 🚀 Phase 5 — 工程完缮
+
+#### 新增
+- **商品详情独立页**：`/products/:id` 独立页面（图片、描述、价格、库存、加购）
+- **227 项测试**：sharing/* 166 项 + cloud/utils 61 项（db.js + order-state-machine）
+- **init-site.js + 模板联动**：从 `templates/*.json` 读取配置，功能开关自动预配置
+- **migrate.js**：D1 迁移自动执行脚本（按序 001→002→003，D1 语法适配）
+- **sample-data.js --hash-passwords**：bcrypt 密码哈希自动生成
+- **vitest** 测试框架集成（CI 自动运行）
+
+#### 工程
+- middleware.js async/await + try-catch（修复 HTTP 545 运行时崩溃）
+- EdgeOne Pages 部署验证通过（首页/SPA/API 均返回 200）
+
 ## 3.1.2 (2026-05-26)
 
 ### 🚀 Phase 4D — 工程补齐完缮
