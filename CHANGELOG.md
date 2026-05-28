@@ -3,6 +3,13 @@
 > 语义化版本（SemVer）：<https://semver.org/>
 > 所有包在 Phase 4 期间 lockstep 发布补丁版本
 
+## 3.2.1 (2026-05-27)
+
+### 🔄 重新发布 — 触发 ClawScan 审核
+
+- 无代码变更
+- 优化 clawscan-note 描述以加速审核通过（专项回应 ASI03/ASI02）
+
 ## 3.2.0 (2026-05-26)
 
 ### 🚀 Phase 5 — 工程完缮

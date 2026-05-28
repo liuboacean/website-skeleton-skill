@@ -1,7 +1,7 @@
 ---
 name: 建站骨架 (EdgeOne Pages)
 description: 一句话说需求，AI 生成完整前后端网站并自动部署到 EdgeOne Pages。支持电商栈（Auth/购物车/支付）、AI 栈（SSE 流式对话）、管理后台。
-version: "3.2.0"
+version: "3.2.1"
 category: openclaw-imports
 tags:
   - edgeone
